@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mar3y Poultry Farm ERP v3 — QA Automated Test Runner</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 16px; background: #f6f7f5; color: #141c17; }
+    .box { background: #fff; border: 1px solid #e2e6e1; border-radius: 12px; padding: 20px; }
+    .pass { color: #0f766e; } .fail { color: #b91c1c; font-weight: bold; }
+    li { padding: 6px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Mar3y Poultry Farm ERP v3 — Automated Regression Test Suite</h2>
+    <p id="summary">Running tests...</p>
+    <ul id="list"></ul>
+  </div>
+  <script src="../js/core/utils.js"></script>
+  <script src="../js/core/schema.js"></script>
+  <script src="../js/core/migration.js"></script>
+  <script src="../js/core/inventory.js"></script>
+  <script src="../js/core/partners.js"></script>
+  <script src="../js/core/production.js"></script>
+  <script src="../js/core/transactions.js"></script>
+  <script src="../js/core/finance.js"></script>
+  <script src="../js/core/alerts.js"></script>
+  <script src="../js/core/store.js"></script>
+  <script src="../js/core/ai-engine.js"></script>
+  <script src="./erp.test.js"></script>
+  <script>
+    const res = Mar3yERP.Tests.runAllTests();
+    document.getElementById('summary').innerHTML = `<strong>${res.passed} / ${res.total} PASSED</strong> (${res.failed} failed)`;
+    document.getElementById('list').innerHTML = res.results.map(r =>
+      `<li class="${r.ok ? 'pass' : 'fail'}">${r.ok ? '✅' : '❌'} ${r.name}${r.ok ? '' : ' — ' + r.error}</li>`
+    ).join('');
+  </script>
+</body>
+</html>
